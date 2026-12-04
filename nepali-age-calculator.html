@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nepali Age Calculator – Calculate Your Age in BS and AD</title>
+  <meta name="description" content="Calculate your exact age in years, months and days using the Nepali Bikram Sambat calendar. Convert your Nepali date of birth to English date and find your next birthday.">
+  <meta name="keywords" content="Nepali age calculator, Nepali date calculator, BS age calculator, age calculator Nepal, Bikram Sambat age calculator">
+  <meta name="author" content="Umashankar Yadav">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#5b45e8">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6549e9;
+      --primary-dark: #4930c7;
+      --secondary: #ff6584;
+      --text: #20213a;
+      --muted: #777b91;
+      --border: #e9e8f2;
+      --bg: #f6f5ff;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 10% 5%, #e9e4ff 0, transparent 28%),
+        radial-gradient(circle at 90% 10%, #ffe9ef 0, transparent 25%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 25px 15px 45px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 10px 30px;
+    }
+
+    .logo {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 15px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #765cf3, #4930c7);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 29px;
+      box-shadow: 0 10px 25px #6549e944;
+    }
+
+    header h1 {
+      font-size: clamp(26px, 5vw, 39px);
+      font-weight: 900;
+      letter-spacing: -1.3px;
+      margin-bottom: 10px;
+    }
+
+    header h1 span {
+      color: var(--primary);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 550px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid #eeedf7;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 15px 45px #39306e0c;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 23px;
+    }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 9px;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 14px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: #fbfaff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px #6549e914;
+    }
+
+    .field small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .today-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px;
+      margin-top: 20px;
+      border-radius: 13px;
+      background: #f5f2ff;
+      font-size: 12px;
+    }
+
+    .today-info strong {
+      color: var(--primary);
+    }
+
+    .button-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 13px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .calculate-btn {
+      color: white;
+      background: linear-gradient(135deg, #765cf3, #4930c7);
+      box-shadow: 0 8px 20px #6549e933;
+    }
+
+    .reset-btn {
+      color: #5b45d5;
+      background: #f0edff;
+    }
+
+    .error {
+      display: none;
+      color: #d92e50;
+      background: #fff0f2;
+      border: 1px solid #ffd6dd;
+      border-radius: 11px;
+      padding: 12px;
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Results */
+
+    #result {
+      display: none;
+      animation: show .5s ease;
+    }
+
+    @keyframes show {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-banner {
+      background: linear-gradient(135deg, #6248e6, #8b64f6);
+      color: white;
+      border-radius: 20px;
+      padding: 27px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-banner::before,
+    .result-banner::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #ffffff12;
+    }
+
+    .result-banner::before {
+      top: -65px;
+      left: -35px;
+    }
+
+    .result-banner::after {
+      bottom: -80px;
+      right: -30px;
+    }
+
+    .result-banner .emoji {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .result-banner h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 9px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .result-banner p {
+      font-size: 13px;
+      opacity: .9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .age-box {
+      padding: 21px 8px;
+      border-radius: 17px;
+      text-align: center;
+      background: #f5f2ff;
+      border: 1px solid #eee9ff;
+    }
+
+    .age-box:nth-child(2) {
+      background: #fff1f4;
+      border-color: #ffe4e9;
+    }
+
+    .age-box:nth-child(3) {
+      background: #edf8ff;
+      border-color: #dcefff;
+    }
+
+    .age-number {
+      display: block;
+      font-size: clamp(27px, 6vw, 38px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--primary);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .age-box:nth-child(2) .age-number {
+      color: #f04e76;
+    }
+
+    .age-box:nth-child(3) .age-number {
+      color: #168ac9;
+    }
+
+    .age-unit {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 7px;
+      letter-spacing: 1px;
+    }
+
+    .details-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 13px 0;
+      border-bottom: 1px solid #f0eff5;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-row span:first-child {
+      color: var(--muted);
+    }
+
+    .detail-row strong {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .birthday-box {
+      margin-top: 20px;
+      padding: 19px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff0f4, #fff8ed);
+      border: 1px solid #ffe5e8;
+    }
+
+    .birthday-box h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .birthday-days {
+      font-size: 27px;
+      font-weight: 900;
+      color: #e94d76;
+      margin-bottom: 5px;
+    }
+
+    .birthday-box p {
+      color: #8c6671;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .share-btn {
+      width: 100%;
+      margin-top: 17px;
+      background: #24233a;
+      color: white;
+    }
+
+    .info-card {
+      text-align: center;
+    }
+
+    .info-card h2 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      padding: 15px 5px;
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media(max-width: 520px) {
+      body {
+        padding: 12px 10px 30px;
+      }
+
+      header {
+        padding: 20px 5px 24px;
+      }
+
+      .card {
+        padding: 19px 15px;
+        border-radius: 19px;
+      }
+
+      .date-grid {
+        gap: 8px;
+      }
+
+      .field select,
+      .field input {
+        padding: 13px 8px;
+        font-size: 12px;
+      }
+
+      .age-grid {
+        gap: 7px;
+      }
+
+      .age-box {
+        padding: 17px 5px;
+      }
+
+      .age-unit {
+        font-size: 9px;
+      }
+
+      .button-row {
+        gap: 8px;
+      }
+
+      button {
+        padding: 14px 9px;
+        font-size: 12px;
+      }
+
+      .detail-row {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <div class="logo">🎂</div>
+      <h1>Nepali <span>Age Calculator</span></h1>
+      <p>Calculate your exact age using the Nepali Bikram Sambat calendar. Find your age in years, months and days instantly.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2 class="section-title">🎯 Calculate Your Age</h2>
+        <p class="section-subtitle">Enter your date of birth in the Nepali BS calendar below.</p>
+
+        <label class="date-label">Date of Birth (BS)</label>
+
+        <div class="date-grid">
+          <div class="field">
+            <select id="birthYear" aria-label="Birth year">
+              <option value="">Year</option>
+            </select>
+            <small>Year</small>
+          </div>
+
+          <div class="field">
+            <select id="birthMonth" aria-label="Birth month">
+              <option value="">Month</option>
+            </select>
+            <small>Month</small>
+          </div>
+
+          <div class="field">
+            <input id="birthDay" type="number" min="1" max="32" placeholder="Day" aria-label="Birth day">
+            <small>Day (1–32)</small>
+          </div>
+        </div>
+
+        <div class="today-info">
+          <span>📅 Today's Nepali Date</span>
+          <strong id="todayBS">Loading...</strong>
+        </div>
+
+        <div class="button-row">
+          <button class="calculate-btn" id="calculateBtn" type="button">Calculate Age ✨</button>
+          <button class="reset-btn" id="resetBtn" type="button">↻ Reset</button>
+        </div>
+
+        <div class="error" id="errorBox" role="alert"></div>
+      </section>
+
+      <section id="result" class="card" aria-live="polite">
+        <div class="result-banner">
+          <div class="emoji">🎉</div>
+          <h2>YOUR CURRENT AGE</h2>
+          <p id="ageSentence">Your exact age today!</p>
+        </div>
+
+        <div class="age-grid">
+          <div class="age-box">
+            <span class="age-number" id="years">0</span>
+            <span class="age-unit">YEARS</span>
+          </div>
+
+          <div class="age-box">
+            <span class="age-number" id="months">0</span>
+            <span class="age-unit">MONTHS</span>
+          </div>
+
+          <div class="age-box">
+            <span class="age-number" id="days">0</span>
+            <span class="age-unit">DAYS</span>
+          </div>
+        </div>
+
+        <h3 class="details-title">📋 Date Information</h3>
+
+        <div class="detail-row">
+          <span>Date of Birth (BS)</span>
+          <strong id="birthBS">-</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Date of Birth (AD)</span>
+          <strong id="birthAD">-</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Today's Date (BS)</span>
+          <strong id="currentBS">-</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Today's Date (AD)</span>
+          <strong id="currentAD">-</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Day of Birth</span>
+          <strong id="birthWeekday">-</strong>
+        </div>
+
+        <div class="birthday-box">
+          <h3>🎂 Next Birthday</h3>
+          <div class="birthday-days" id="birthdayDays">-</div>
+          <p id="nextBirthday">-</p>
+        </div>
+
+        <button class="share-btn" id="shareBtn" type="button">📤 Share My Age</button>
+      </section>
+
+      <section class="card info-card">
+        <h2>About Nepali Age Calculator</h2>
+        <p>
+          This free Nepali Age Calculator helps you calculate your exact age
+          using the Bikram Sambat (BS) calendar. Enter your Nepali date of birth
+          to find your age in years, months and days, convert your date into
+          Gregorian (AD), and see how many days remain until your next birthday.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with ❤️ for Nepal</p>
+      <p>© <span id="footerYear"></span> Nepali Age Calculator</p>
+      <p>Created by <a href="https://umashankaryadav.com.np" target="_blank" rel="noopener">Umashankar Yadav</a></p>
+    </footer>
+
+  </div>
+
+  <!-- Nepali Date Converter -->
+  <script src="https://cdn.jsdelivr.net/npm/@remotemerge/nepali-date-converter@1.2.5/ndc-browser.js"></script>
+
+  <script>
+    "use strict";
+
+    // ==========================================
+    // CONFIGURATION
+    // ==========================================
+
+    const MONTHS = [
+      "Baishakh",
+      "Jestha",
+      "Ashadh",
+      "Shrawan",
+      "Bhadra",
+      "Ashwin",
+      "Kartik",
+      "Mangsir",
+      "Poush",
+      "Magh",
+      "Falgun",
+      "Chaitra"
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    $("footerYear").textContent = new Date().getFullYear();
+
+    // ==========================================
+    // DATE HELPERS
+    // ==========================================
+
+    function pad(number) {
+      return String(number).padStart(2, "0");
+    }
+
+    function bsString(year, month, date) {
+      return `${year}-${pad(month)}-${pad(date)}`;
+    }
+
+    function toBS(adDate) {
+      const iso = `${adDate.year}-${pad(adDate.month)}-${pad(adDate.date)}`;
+      return new DateConverter(iso).toBs();
+    }
+
+    function toAD(bsDate) {
+      return new DateConverter(
+        bsString(bsDate.year, bsDate.month, bsDate.date)
+      ).toAd();
+    }
+
+    function formatBS(date) {
+      return `${date.year} ${MONTHS[date.month - 1]} ${date.date}`;
+    }
+
+    function formatAD(date) {
+      const monthNames = [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+      ];
+
+      return `${date.date} ${monthNames[date.month - 1]} ${date.year}`;
+    }
+
+    function getNepalTodayAD() {
+      const parts = Object.fromEntries(
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kathmandu",
+          year: "numeric",
+          month: "numeric",
+          day: "numeric"
+        }).formatToParts(new Date()).map(part => [
+          part.type,
+          part.value
+        ])
+      );
+
+      return {
+        year: Number(parts.year),
+        month: Number(parts.month),
+        date: Number(parts.day)
+      };
+    }
+
+    function dateToUTC(date) {
+      return Date.UTC(date.year, date.month - 1, date.date);
+    }
+
+    // ==========================================
+    // BS CALENDAR VALIDATION
+    // ==========================================
+
+    function isValidBS(year, month, date) {
+      if (
+        !Number.isInteger(year) ||
+        !Number.isInteger(month) ||
+        !Number.isInteger(date) ||
+        month < 1 ||
+        month > 12 ||
+        date < 1 ||
+        date > 32
+      ) {
+        return false;
+      }
+
+      try {
+        toAD({ year, month, date });
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function getBSMonthLength(year, month) {
+      let length = 0;
+
+      for (let day = 1; day <= 32; day++) {
+        if (isValidBS(year, month, day)) {
+          length = day;
+        } else {
+          break;
+        }
+      }
+
+      return length;
+    }
+
+    // ==========================================
+    // AGE CALCULATION
+    // ==========================================
+
+    function calculateAge(birth, today) {
+      let years = today.year - birth.year;
+      let months = today.month - birth.month;
+      let days = today.date - birth.date;
+
+      if (days < 0) {
+        months--;
+
+        const previousMonth = today.month === 1 ? 12 : today.month - 1;
+        const previousYear = today.month === 1
+          ? today.year - 1
+          : today.year;
+
+        days += getBSMonthLength(previousYear, previousMonth);
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      if (years < 0) {
+        throw new Error("Date of birth cannot be in the future.");
+      }
+
+      return { years, months, days };
+    }
+
+    // ==========================================
+    // NEXT BIRTHDAY
+    // ==========================================
+
+    function getNextBirthday(birth, todayAD) {
+      const currentBS = toBS(todayAD);
+
+      function findBirthday(year) {
+        // If a particular BS day does not exist in that year,
+        // use the last valid day of that month.
+        for (let date = birth.date; date >= 1; date--) {
+          if (isValidBS(year, birth.month, date)) {
+            const bs = {
+              year,
+              month: birth.month,
+              date
+            };
+
+            return {
+              bs,
+              ad: toAD(bs)
+            };
+          }
+        }
+
+        return null;
+      }
+
+      let birthday = findBirthday(currentBS.year);
+
+      if (!birthday) {
+        throw new Error("Could not calculate the next birthday.");
+      }
+
+      const todayUTC = dateToUTC(todayAD);
+      let birthdayUTC = dateToUTC(birthday.ad);
+
+      if (birthdayUTC < todayUTC) {
+        birthday = findBirthday(currentBS.year + 1);
+
+        if (!birthday) {
+          throw new Error("Next birthday is outside the supported date range.");
+        }
+
+        birthdayUTC = dateToUTC(birthday.ad);
+      }
+
+      return {
+        date: birthday.bs,
+        days: Math.round((birthdayUTC - todayUTC) / 86400000)
+      };
+    }
+
+    // ==========================================
+    // POPULATE INPUTS
+    // ==========================================
+
+    function populateYears() {
+      const yearSelect = $("birthYear");
+
+      for (let year = 1975; year <= 2099; year++) {
+        const option = document.createElement("option");
+        option.value = year;
+        option.textContent = year;
+        yearSelect.appendChild(option);
+      }
+    }
+
+    function populateMonths() {
+      const monthSelect = $("birthMonth");
+
+      MONTHS.forEach((month, index) => {
+        const option = document.createElement("option");
+        option.value = index + 1;
+        option.textContent = month;
+        monthSelect.appendChild(option);
+      });
+    }
+
+    // ==========================================
+    // TODAY'S DATE
+    // ==========================================
+
+    let todayAD;
+    let todayBS;
+
+    function initializeToday() {
+      try {
+        todayAD = getNepalTodayAD();
+        todayBS = toBS(todayAD);
+
+        $("todayBS").textContent = formatBS(todayBS);
+      } catch (error) {
+        $("todayBS").textContent = "Date unavailable";
+        console.error("Today's date error:", error);
+      }
+    }
+
+    // ==========================================
+    // ERROR HANDLING
+    // ==========================================
+
+    function showError(message) {
+      $("errorBox").textContent = message;
+      $("errorBox").style.display = "block";
+      $("result").style.display = "none";
+    }
+
+    function hideError() {
+      $("errorBox").style.display = "none";
+    }
+
+    // ==========================================
+    // MAIN CALCULATE FUNCTION
+    // ==========================================
+
+    function calculate() {
+      hideError();
+
+      try {
+        if (!todayAD || !todayBS) {
+          throw new Error("Today's date could not be loaded. Please refresh the page.");
+        }
+
+        const year = Number($("birthYear").value);
+        const month = Number($("birthMonth").value);
+        const date = Number($("birthDay").value);
+
+        if (!year || !month || !date) {
+          throw new Error("Please select your birth year, month and day.");
+        }
+
+        const birthBS = { year, month, date };
+
+        if (!isValidBS(year, month, date)) {
+          throw new Error("Please enter a valid Nepali date. Check the selected month and day.");
+        }
+
+        const birthAD = toAD(birthBS);
+
+        if (dateToUTC(birthAD) > dateToUTC(todayAD)) {
+          throw new Error("Your date of birth cannot be in the future.");
+        }
+
+        const age = calculateAge(birthBS, todayBS);
+        const birthday = getNextBirthday(birthBS, todayAD);
+
+        // Age display
+        $("years").textContent = age.years;
+        $("months").textContent = age.months;
+        $("days").textContent = age.days;
+
+        $("ageSentence").textContent =
+          `${age.years} Years, ${age.months} Months and ${age.days} Days`;
+
+        // Date information
+        $("birthBS").textContent = formatBS(birthBS);
+        $("birthAD").textContent = formatAD(birthAD);
+        $("currentBS").textContent = formatBS(todayBS);
+        $("currentAD").textContent = formatAD(todayAD);
+        $("birthWeekday").textContent = birthAD.day;
+
+        // Birthday information
+        $("birthdayDays").textContent =
+          birthday.days === 0
+            ? "🎉 Happy Birthday!"
+            : `${birthday.days} Days`;
+
+        $("nextBirthday").textContent =
+          birthday.days === 0
+            ? "Today is your birthday!"
+            : `Your next birthday is ${formatBS(birthday.date)}.`;
+
+        $("result").style.display = "block";
+
+        $("result").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      } catch (error) {
+        showError(error.message || "Something went wrong. Please try again.");
+        console.error(error);
+      }
+    }
+
+    // ==========================================
+    // RESET
+    // ==========================================
+
+    function resetCalculator() {
+      $("birthYear").value = "";
+      $("birthMonth").value = "";
+      $("birthDay").value = "";
+
+      $("result").style.display = "none";
+      hideError();
+    }
+
+    // ==========================================
+    // SHARE RESULT
+    // ==========================================
+
+    async function shareResult() {
+      const text =
+        `🎉 My Current Age\n\n` +
+        `${$("years").textContent} Years, ` +
+        `${$("months").textContent} Months, ` +
+        `${$("days").textContent} Days\n\n` +
+        `Date of Birth (BS): ${$("birthBS").textContent}\n` +
+        `Date of Birth (AD): ${$("birthAD").textContent}\n\n` +
+        `Calculate your age using the Nepali Age Calculator!`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "My Nepali Age",
+            text
+          });
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            console.error(error);
+          }
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(text);
+          $("shareBtn").textContent = "✓ Copied to Clipboard!";
+          setTimeout(() => {
+            $("shareBtn").textContent = "📤 Share My Age";
+          }, 2000);
+        } catch (error) {
+          alert(text);
+        }
+      }
+    }
+
+    // ==========================================
+    // EVENT LISTENERS
+    // ==========================================
+
+    $("calculateBtn").addEventListener("click", calculate);
+    $("resetBtn").addEventListener("click", resetCalculator);
+    $("shareBtn").addEventListener("click", shareResult);
+
+    $("birthDay").addEventListener("keydown", event => {
+      if (event.key === "Enter") calculate();
+    });
+
+    // ==========================================
+    // START CALCULATOR
+    // ==========================================
+
+    try {
+      if (typeof DateConverter === "undefined") {
+        throw new Error("Nepali date library could not load. Please check your internet connection and refresh.");
+      }
+
+      populateYears();
+      populateMonths();
+      initializeToday();
+
+    } catch (error) {
+      showError(error.message);
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

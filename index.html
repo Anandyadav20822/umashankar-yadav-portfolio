@@ -31,6 +31,188 @@
     position: relative;
     z-index: 2;
 }
+  /* MOBILE SIZE FIX — DESKTOP DESIGN UNCHANGED */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+.wrap {
+    width: min(1120px, calc(100% - 40px));
+    min-width: 0;
+}
+
+.profile-photo {
+    width: min(340px, 78vw);
+    height: min(340px, 78vw);
+    max-width: 100%;
+}
+
+.hero-grid > *,
+.about > *,
+.ct > *,
+.uk > *,
+.nav-in > * {
+    min-width: 0;
+}
+
+.card,
+.site,
+.sc,
+.web-service-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .stage {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .ring {
+        width: min(300px, 85vw);
+        height: min(300px, 85vw);
+    }
+
+    .profile-photo {
+        width: min(280px, 70vw);
+        height: min(280px, 70vw);
+    }
+}
+
+@media (max-width: 720px) {
+    .wrap {
+        width: calc(100% - 32px);
+    }
+
+    .hero-grid,
+    .about,
+    .ct,
+    .uk {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-grid {
+        gap: 15px;
+    }
+
+    .stage {
+        order: -1;
+        width: 100%;
+        min-height: 330px;
+        overflow: hidden;
+    }
+
+    .profile-photo {
+        width: min(260px, 76vw);
+        height: min(260px, 76vw);
+    }
+
+    .ring {
+        width: min(290px, 84vw);
+        height: min(290px, 84vw);
+    }
+
+    .c1 {
+        right: 0;
+    }
+
+    .c2 {
+        left: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.3rem, 9vw, 3.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    .web-service-grid,
+    .sites,
+    .skills,
+    .sv,
+    .ach,
+    .pg,
+    .steps,
+    .goals {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .uk {
+        padding: 22px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .cta .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cl {
+        overflow-wrap: anywhere;
+    }
+
+    .nav-in {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .wrap {
+        width: calc(100% - 24px);
+    }
+
+    .profile-photo {
+        width: 230px;
+        height: 230px;
+    }
+
+    .stage {
+        min-height: 290px;
+    }
+
+    .ring {
+        width: 255px;
+        height: 255px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .chip {
+        font-size: .65rem;
+        padding: 7px 9px;
+    }
+}
 :root{--bg:#07080f;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.08);--text:#f3f4fa;--muted:#9aa1b5;--line:rgba(255,255,255,.1);--a:#a78bfa;--b:#38bdf8;--c:#f472b6;--grad:linear-gradient(120deg,#a78bfa,#38bdf8 60%,#34d399);--nav:rgba(7,8,15,.7);--blob:.55;color-scheme:dark}
 :root:not([data-theme="dark"]){}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f7fc;--card:rgba(255,255,255,.75);--card2:#fff;--text:#12152a;--muted:#5a6177;--line:rgba(20,25,60,.11);--nav:rgba(246,247,252,.8);--blob:.3;color-scheme:light}}

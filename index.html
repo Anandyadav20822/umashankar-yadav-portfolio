@@ -20,6 +20,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+  .profile-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #d4af37;
+    box-shadow: 0 0 20px #d4af3755;
+}
 :root{--bg:#07080f;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.08);--text:#f3f4fa;--muted:#9aa1b5;--line:rgba(255,255,255,.1);--a:#a78bfa;--b:#38bdf8;--c:#f472b6;--grad:linear-gradient(120deg,#a78bfa,#38bdf8 60%,#34d399);--nav:rgba(7,8,15,.7);--blob:.55;color-scheme:dark}
 :root:not([data-theme="dark"]){}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f7fc;--card:rgba(255,255,255,.75);--card2:#fff;--text:#12152a;--muted:#5a6177;--line:rgba(20,25,60,.11);--nav:rgba(246,247,252,.8);--blob:.3;color-scheme:light}}
@@ -223,6 +231,7 @@ h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:12px 0 14px}
     </div>
   </div>
   <div class="stage"><div class="ring"></div>
+    <img src="profile.jpg" alt="Anand Yadav" class="profile-photo">
     <div class="pcard"><div class="av">UY</div><b>Umashankar Yadav</b><small>Create · Learn · Build</small></div>
     <div class="chip c1">✦ Curious by nature</div><div class="chip c2">⌘ Ideas into action</div>
   </div>

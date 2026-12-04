@@ -21,197 +21,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 .profile-photo {
-    width: 340px;
-    height: 340px;
-    border-radius: 60%;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
     object-fit: cover;
     object-position: center;
     border: 5px solid #d4af37;
     box-shadow: 0 0 40px #d4af3780;
     position: relative;
     z-index: 2;
-}
-  /* MOBILE SIZE FIX — DESKTOP DESIGN UNCHANGED */
-
-html,
-body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
-}
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-img,
-svg,
-video {
-    max-width: 100%;
-}
-
-.wrap {
-    width: min(1120px, calc(100% - 40px));
-    min-width: 0;
-}
-
-.profile-photo {
-    width: min(340px, 78vw);
-    height: min(340px, 78vw);
-    max-width: 100%;
-}
-
-.hero-grid > *,
-.about > *,
-.ct > *,
-.uk > *,
-.nav-in > * {
-    min-width: 0;
-}
-
-.card,
-.site,
-.sc,
-.web-service-card {
-    min-width: 0;
-    max-width: 100%;
-}
-
-@media (max-width: 900px) {
-    .hero-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
-
-    .stage {
-        min-width: 0;
-        overflow: hidden;
-    }
-
-    .ring {
-        width: min(300px, 85vw);
-        height: min(300px, 85vw);
-    }
-
-    .profile-photo {
-        width: min(280px, 70vw);
-        height: min(280px, 70vw);
-    }
-}
-
-@media (max-width: 720px) {
-    .wrap {
-        width: calc(100% - 32px);
-    }
-
-    .hero-grid,
-    .about,
-    .ct,
-    .uk {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .hero-grid {
-        gap: 15px;
-    }
-
-    .stage {
-        order: -1;
-        width: 100%;
-        min-height: 330px;
-        overflow: hidden;
-    }
-
-    .profile-photo {
-        width: min(260px, 76vw);
-        height: min(260px, 76vw);
-    }
-
-    .ring {
-        width: min(290px, 84vw);
-        height: min(290px, 84vw);
-    }
-
-    .c1 {
-        right: 0;
-    }
-
-    .c2 {
-        left: 0;
-    }
-
-    .hero h1 {
-        font-size: clamp(2.3rem, 9vw, 3.5rem);
-        overflow-wrap: anywhere;
-    }
-
-    .web-service-grid,
-    .sites,
-    .skills,
-    .sv,
-    .ach,
-    .pg,
-    .steps,
-    .goals {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .uk {
-        padding: 22px;
-    }
-
-    .card {
-        padding: 20px;
-    }
-
-    .cta .btn {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .cl {
-        overflow-wrap: anywhere;
-    }
-
-    .nav-in {
-        width: 100%;
-        min-width: 0;
-    }
-}
-
-@media (max-width: 380px) {
-    .wrap {
-        width: calc(100% - 24px);
-    }
-
-    .profile-photo {
-        width: 230px;
-        height: 230px;
-    }
-
-    .stage {
-        min-height: 290px;
-    }
-
-    .ring {
-        width: 255px;
-        height: 255px;
-    }
-
-    .hero h1 {
-        font-size: 2.2rem;
-    }
-
-    .chip {
-        font-size: .65rem;
-        padding: 7px 9px;
-    }
 }
 :root{--bg:#07080f;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.08);--text:#f3f4fa;--muted:#9aa1b5;--line:rgba(255,255,255,.1);--a:#a78bfa;--b:#38bdf8;--c:#f472b6;--grad:linear-gradient(120deg,#a78bfa,#38bdf8 60%,#34d399);--nav:rgba(7,8,15,.7);--blob:.55;color-scheme:dark}
 :root:not([data-theme="dark"]){}
@@ -390,7 +208,7 @@ h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:12px 0 14px}
 <header class="nav"><nav class="nav-in" aria-label="Main navigation">
   <a class="brand" href="#home">UMASHANKAR<i>.</i></a>
   <div class="links" id="links">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#ulpmx">ULPMX</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#websites">Websites</a><a href="#web-services">Services</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#ulpmx">ULPMX</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#websites">Websites</a><a href="#contact">Contact</a>
   </div>
   <div class="acts">
     <a class="btn p s nav-cta" href="#contact">Let’s Talk ↗</a>
@@ -551,7 +369,7 @@ h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:12px 0 14px}
   </div>
 </div></section>
 
-<section class="sec" id="connect"><div class="wrap"></div></section>
+<section class="sec" id="connect"><div class="wrap">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
     <symbol id="i-fb" viewBox="0 0 24 24"><path d="M24 12.07C24 5.45 18.63.07 12 .07S0 5.45 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.39H7.08v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.95h-1.52c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.47h-2.8v8.39C19.61 23.03 24 18.06 24 12.07z"/></symbol>
     <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></symbol>
@@ -567,146 +385,6 @@ h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:12px 0 14px}
 </div></section>
 
 <section class="sec" id="contact"><div class="wrap">
-
-<!-- WEB DEVELOPMENT SERVICES -->
-<section class="sec" id="web-services">
-  <div class="wrap">
-
-    <div class="tag-eyebrow">MY PROFESSIONAL SERVICES</div>
-    <h2>Web Development <span class="g">Services.</span></h2>
-
-    <p class="intro">
-      I create modern, professional and mobile-friendly websites
-      for schools, restaurants, shops and businesses.
-      Let's take your business online!
-    </p>
-
-    <div class="web-service-grid">
-
-      <div class="card web-service-card rv">
-        <div class="service-icon">🎓</div>
-        <h3>School & College Websites</h3>
-        <p>Professional websites to showcase your institution and connect with students and parents.</p>
-        <ul>
-          <li>School introduction</li>
-          <li>Notices and announcements</li>
-          <li>Photo galleries</li>
-          <li>Admission inquiry forms</li>
-        </ul>
-      </div>
-
-      <div class="card web-service-card rv">
-        <div class="service-icon">🍽️</div>
-        <h3>Restaurant & Hotel Websites</h3>
-        <p>Beautiful websites to display your restaurant, hotel, food menu and services.</p>
-        <ul>
-          <li>Digital food menu</li>
-          <li>Food photo gallery</li>
-          <li>Contact and location</li>
-          <li>Booking inquiry options</li>
-        </ul>
-      </div>
-
-      <div class="card web-service-card rv">
-        <div class="service-icon">🛍️</div>
-        <h3>Shop & Business Websites</h3>
-        <p>Give your business a professional online identity and showcase your products.</p>
-        <ul>
-          <li>Product showcase</li>
-          <li>Services and pricing</li>
-          <li>WhatsApp contact</li>
-          <li>Business information</li>
-        </ul>
-      </div>
-
-      <div class="card web-service-card rv">
-        <div class="service-icon">💼</div>
-        <h3>Personal Portfolio Websites</h3>
-        <p>Professional personal websites to present your skills, achievements and work.</p>
-        <ul>
-          <li>Personal profile</li>
-          <li>Skills and achievements</li>
-          <li>Project showcase</li>
-          <li>Social media links</li>
-        </ul>
-      </div>
-
-    </div>
-
-    <div class="web-service-cta">
-      <h3>Ready to Build Your Website?</h3>
-      <p>Tell me your idea. Let's create something amazing together.</p>
-      <a href="#contact" class="btn p">Get Your Website ↗</a>
-    </div>
-
-  </div>
-</section>
-
-<style>
-.web-service-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  margin-top: 32px;
-}
-
-.web-service-card {
-  padding: 28px;
-  transition: .3s ease;
-}
-
-.web-service-card:hover {
-  transform: translateY(-7px);
-  border-color: #d4af37;
-}
-
-.service-icon {
-  font-size: 38px;
-  margin-bottom: 15px;
-}
-
-.web-service-card h3 {
-  color: #d4af37;
-  margin-bottom: 12px;
-}
-
-.web-service-card p,
-.web-service-card li {
-  line-height: 1.8;
-}
-
-.web-service-card ul {
-  padding-left: 20px;
-  margin-top: 15px;
-}
-
-.web-service-cta {
-  text-align: center;
-  margin-top: 30px;
-  padding: 35px 20px;
-  border: 1px solid rgba(212,175,55,.35);
-  border-radius: 20px;
-  background: rgba(212,175,55,.06);
-}
-
-.web-service-cta h3 {
-  font-size: 1.5rem;
-  margin-bottom: 10px;
-}
-
-.web-service-cta p {
-  margin-bottom: 22px;
-}
-
-@media(max-width:720px) {
-  .web-service-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
-<!-- END WEB DEVELOPMENT SERVICES -->
-</div></section>
-  <section class="sec" id="contact"><div class="wrap">
   <div class="tag-eyebrow">Let’s create something meaningful</div><h2>Have an idea? <span class="g">Let’s talk.</span></h2>
   <p class="intro">I’m open to learning opportunities, professional connections, meaningful collaborations and creative projects.</p>
   <div class="ct">
